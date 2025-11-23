@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sabbathtarian Church of Elohim</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1544834761-8d7b0c8b9d9a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .sabbath-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://img.freepik.com/free-vector/flat-summer-background-with-sunshine_23-2149389093.jpg?ga=GA1.1.1649032511.1763895766&semt=ais_hybrid&w=740&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .commandments-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://img.freepik.com/free-vector/gradient-elements-collection-jewish-hanukkah-celebration_23-2150996440.jpg?ga=GA1.1.1649032511.1763895766&semt=ais_hybrid&w=740&q=80');
+            background-position: 50%,50%;
+        }
+        
+        .feasts-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1519070994522-88c6b756330e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .countdown-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://img.freepik.com/premium-photo/wooden-cube-with-word-change-chance-wood-table-personal-development-career-growth_1048944-22838206.jpg?ga=GA1.1.1649032511.1763895766&semt=ais_hybrid&w=740&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .sermon-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pillar-card {
+            transition: all 0.3s ease;
+            border-top: 4px solid #1e40af;
+        }
+        
+        .pillar-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            border-top: 4px solid #3b82f6;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 100px;
+            text-align: center;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .countdown-number {
+            font-size: 3rem;
+            font-weight: bold;
+            line-height: 1;
+            color: white;
+        }
+        
+        .countdown-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 5px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation Bar -->
+    <nav class="bg-blue-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <i class="fas fa-star-of-david text-2xl"></i>
+                    <span class="font-bold text-xl">Sabbathtarian Church of Elohim</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="hover:text-blue-200 transition">Home</a>
+                    <a href="#about" class="hover:text-blue-200 transition">About</a>
+                    <a href="#beliefs" class="hover:text-blue-200 transition">Beliefs</a>
+                    <a href="#pillars" class="hover:text-blue-200 transition">Pillars</a>
+                    <a href="#feasts" class="hover:text-blue-200 transition">Holy Days</a>
+                    <a href="#resources" class="hover:text-blue-200 transition">Resources</a>
+                    <a href="#contact" class="hover:text-blue-200 transition">Contact</a>
+                </div>
+                <button class="md:hidden focus:outline-none" id="mobile-menu-button">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#home" class="hover:text-blue-200 transition">Home</a>
+                    <a href="#about" class="hover:text-blue-200 transition">About</a>
+                    <a href="#beliefs" class="hover:text-blue-200 transition">Beliefs</a>
+                    <a href="#pillars" class="hover:text-blue-200 transition">Pillars</a>
+                    <a href="#feasts" class="hover:text-blue-200 transition">Holy Days</a>
+                    <a href="#resources" class="hover:text-blue-200 transition">Resources</a>
+                    <a href="#contact" class="hover:text-blue-200 transition">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-32">
+        <div class="container mx-auto px-6 text-center fade-in">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">Sabbathtarian Church of Elohim</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Keeping the Commandments of God and the Faith of Jesus</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#services" class="bg-white text-blue-900 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-105">
+                    Join Us This Sabbath <i class="fas fa-calendar-alt ml-2"></i>
+                </a>
+                <a href="#about" class="border-2 border-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-blue-900 transition transform hover:scale-105">
+                    Learn About Our Faith
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sabbath Countdown Section -->
+    <section class="countdown-bg text-white py-16">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-8">Countdown to Sabbath</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">"Remember the sabbath day, to keep it holy..." (Exodus 20:8)</p>
+
+            <div class="flex flex-wrap justify-center items-center mb-10" id="countdown">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">00</div>
+                    <div class="countdown-label">Days</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">00</div>
+                    <div class="countdown-label">Hours</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">00</div>
+                    <div class="countdown-label">Minutes</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">00</div>
+                    <div class="countdown-label">Seconds</div>
+                </div>
+            </div>
+
+            <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-filter backdrop-blur-sm max-w-2xl mx-auto">
+                <h3 class="text-xl font-semibold mb-3">Sabbath Observance</h3>
+                <p class="mb-4">The Sabbath begins at sunset on Friday evening and ends at sunset on Saturday evening.</p>
+                <p id="sabbath-times" class="font-medium"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">About Our Church</h2>
+            <div class="max-w-4xl mx-auto text-gray-700 leading-relaxed fade-in">
+                <p class="mb-6">The word Elohim has its root source from the Hebrew language which means God as in St Mark 15:34. Sabbathtarian Church of Elohim came into existence in Kenya in 1970 when late Elder A.N Dugger sent the late Evangelist Elder Andy Shoemaker
+                    from Jerusalem, Israel and baptized 284 People.</p>
+
+                <p class="mb-6">Sabbathtarian Church of Elohim was registered under Society Act in Kenya with its mission to continue preaching the gospel of Our Lord Jesus Christ and to improve the spiritual, social and economic standing of its members and the society
+                    at large.</p>
+
+                <p class="mb-6">Guided by the great commission of Jesus Christ: <em>"Go ye therefore, and teach all nations baptizing them in the name of the Father, and of the Son, and of the Holy Ghost (Holy Spirit): teaching them to observe all thing whatsoever I have commanded you: and, lo, I am with you always, (even) unto the end of the World. Amen."</em>                    (Mathew 28:19-20)</p>
+
+                <p class="mb-6">Sabbathtarian Church of Elohim is open to all persons who have repented of their sins irrespective of their race, tribe, gender or social and economic status. Although Sabbathtarian Church of Elohim is non Political, it has an obligation
+                    to preach peace and pray for the leadership of the country. However it does no abdicate its role of condemning all forms of evil like corruption, election violence and drug trafficking.</p>
+
+                <p class="mb-6">Sabbathtarian Church of Elohim is at the fore-front in the fight against the spread of HIV and AIDS. It preaches that the war against this scourge will not be won by use of condoms but by strict adherence to the commandments of God particularly
+                    the Seventh commandment <em>"Thou shalt not commit adultery"</em> Exodus 20:14.</p>
+
+                <p class="mb-6">Sabbathtarian Church of Elohim encourages its members to work hard in their endeavor to improve their economic status.</p>
+
+                <div class="bg-blue-50 p-6 rounded-lg border-l-4 border-blue-700 mt-8 fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800">Our History</h3>
+                    <p class="mb-4">In the early years, many followers were converted to the faith. Our first headquarters were at Narok District. The tribal Clashes in the year 1992 affected Sabbathtarian Church of Elohim greatly and hard earned resources were destroyed
+                        and very few items were salvaged.</p>
+                    <p>Sabbathtarian Church of Elohim was forced to relocate its headquarters to Ndaragwa, Nyandarua County though with much financial constraints. The vision of Sabbathtarian Church of Elohim management was to put up a decent House of worship
+                        and a Polytechnic on the Church premises. The halls to be built were to serve as hostels for Church members during the Church bi-annual feast days and as Workshops for the students during the rest of the year.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sabbath Section -->
+    <section class="sabbath-bg text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto fade-in">
+                <i class="fas fa-star-of-david text-5xl mb-6"></i>
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">The Seventh Day Sabbath</h2>
+                <p class="text-xl mb-8">"Remember the sabbath day, to keep it holy. Six days shalt thou labour, and do all thy work: But the seventh day is the sabbath of the LORD thy God: in it thou shalt not do any work..." (Exodus 20:8-10)</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+                    <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-filter backdrop-blur-sm">
+                        <i class="fas fa-bible text-3xl mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Biblical Foundation</h3>
+                        <p>Genesis 2:1-3, Exodus 20:8-11, Acts 13:42-44</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-filter backdrop-blur-sm">
+                        <i class="fas fa-clock text-3xl mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Sunset to Sunset</h3>
+                        <p>Observed from even to even, from sunset to sunset</p>
+                    </div>
+                    <div class="bg-white bg-opacity-10 p-6 rounded-lg backdrop-filter backdrop-blur-sm">
+                        <i class="fas fa-church text-3xl mb-4"></i>
+                        <h3 class="text-xl font-semibold mb-3">Worship Day</h3>
+                        <p>Matthew 28:1, Acts 18:4 - A day for spiritual renewal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beliefs Section -->
+    <section id="beliefs" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Our Beliefs, Faith and Practice</h2>
+
+            <div class="max-w-4xl mx-auto">
+                <!-- Belief 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8 fade-in">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800 flex items-center">
+                        <i class="fas fa-cross mr-3"></i> The Almighty God
+                    </h3>
+                    <div class="pl-10">
+                        <p class="mb-4 text-gray-700">We believe that unto us there is but one God, the creator of heaven and earth and all that is in them; One Lord, Jesus Christ, who is the mediator between God and mankind, and that the Holy Ghost is the spirit of God. (I Corinthians
+                            3:6, I Timothy 2:5, II Peter 1:21)</p>
+
+                        <p class="mb-4 text-gray-700">We believe that all the scriptures of the Old and New Testaments given by inspiration, are the word of God (II Peter 1:19, 20, 21; II Timothy 3:16; Mark 7:13; Acts 4:29, 31) and are the rule of faith and practice.</p>
+
+                        <p class="text-gray-700">We believe that the Ten Commandments, which were written on two tables of stone by the finger of God, continue to be the rule of righteousness unto all men. (Matthew 5:17-19; James 1:21; Romans 13:8-10)</p>
+                    </div>
+                </div>
+
+                <!-- Belief 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8 fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800 flex items-center">
+                        <i class="fas fa-calendar-alt mr-3"></i> Day of Worship and Holy Days
+                    </h3>
+                    <div class="pl-10">
+                        <p class="mb-4 text-gray-700">The 7th Day of the week (Saturday) is the Sabbath of the Lord and is to be observed from even to even, from sunset to sunset. (Genesis 2:1-3; Exodus 20:8-11; Acts 13:42-44; Acts 18:4; Matthew 28:1)</p>
+
+                        <p class="mb-4 text-gray-700">The Lord's supper is to be observed annually at the beginning of the 14th Day of Nisan (1st Hebrew month), Jesus being our example (Luke 22:7-20; I Corinthians 11:23-26). And the washing of the feet to be observed in connection
+                            with the Lord's Supper (John 13:5).</p>
+
+                        <p class="text-gray-700 font-semibold mb-2">The following holy days are also observed:</p>
+                        <ul class="list-disc pl-5 text-gray-700">
+                            <li class="mb-2">Feast of Unleavened Bread (15th Nisan - 21st Nisan) - first month of the Hebrew year (March/April)</li>
+                            <li class="mb-2">Feast of Pentecost (Sivan 6) - third month of the Hebrew year (May/June)</li>
+                            <li>Feast of Tabernacles (15th Ethanim to 22nd Ethanim) - seventh month of the Hebrew year (September/October)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Belief 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8 fade-in" style="animation-delay: 0.4s;">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800 flex items-center">
+                        <i class="fas fa-hands-praying mr-3"></i> Faith and Practice
+                    </h3>
+                    <div class="pl-10">
+                        <p class="mb-4 text-gray-700">We believe the following six principles recorded in Hebrews 6:1-2 to be the rule of faith in practice:</p>
+                        <ul class="list-disc pl-5 text-gray-700">
+                            <li class="mb-2">Repentance</li>
+                            <li class="mb-2">Faith towards God</li>
+                            <li class="mb-2">Baptism by immersion in the name of Jesus Christ by an ordained Church Pastor</li>
+                            <li class="mb-2">The laying on of hands is to be practiced</li>
+                            <li class="mb-2">Resurrection of the dead</li>
+                            <li>Eternal Judgment</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Belief 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8 fade-in" style="animation-delay: 0.6s;">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800 flex items-center">
+                        <i class="fas fa-tshirt mr-3"></i> Dressing Code, Food and Drinks
+                    </h3>
+                    <div class="pl-10">
+                        <p class="mb-4 text-gray-700">A Christian should dress modestly and should refrain from all worldliness (1 Timothy 2:9; 1 Corinthians 11:2,7,14,15).</p>
+
+                        <p class="mb-4 text-gray-700">The law of the clean and the unclean meats is to be observed (Leviticus 11).</p>
+
+                        <p class="text-gray-700">The use of intoxicating liquors, alcoholic stimulant, tobacco, or any habit-forming or mind-bending drugs is forbidden (1 Corinthians 3:16-17; Proverbs 20:1).</p>
+                    </div>
+                </div>
+
+                <!-- Belief 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-md mb-8 fade-in" style="animation-delay: 0.8s;">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800 flex items-center">
+                        <i class="fas fa-ring mr-3"></i> Marriage
+                    </h3>
+                    <div class="pl-10">
+                        <p class="mb-4 text-gray-700">Jesus condemned divorce and re-marriage as being the sin of adultery. A man is permitted to have only one living wife, and a woman only one living husband (Luke 16:18; Romans 7:2).</p>
+
+                        <p class="mb-4 text-gray-700">Such marriages must be between men and women whose age must be 18 years and above and consented by parents as laid down in the church constitution.</p>
+
+                        <p class="text-gray-700">Such marriage should be solemnized by appointed Church Overseers.</p>
+                    </div>
+                </div>
+
+                <!-- Belief 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-md fade-in" style="animation-delay: 1.0s;">
+                    <h3 class="text-xl font-semibold mb-4 text-blue-800 flex items-center">
+                        <i class="fas fa-hand-holding-usd mr-3"></i> Tithing
+                    </h3>
+                    <div class="pl-10">
+                        <p class="mb-4 text-gray-700">Tithes and free offerings and donations are the only source of income for the church. The paying of the tithes on the increase is a continued obligation (Malachi 3:10; Matthew 23:23). This portion of earnings belongs to the Lord
+                            and should be placed in His work.</p>
+
+                        <p class="text-gray-700 font-semibold">Funding:</p>
+                        <p class="text-gray-700">Sabbathtarian Church of Elohim has no external funding but is purely funded through tithes and free will offerings by its membership and well-wishers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars Section -->
+    <section id="pillars" class="commandments-bg text-white py-20">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">The Three Pillars of Our Church</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Pillar 1 -->
+                <div class="bg-white bg-opacity-10 p-8 rounded-lg backdrop-filter backdrop-blur-sm pillar-card fade-in">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-tablets text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-3">Commandments</h3>
+                        <p class="mb-4">Exodus 20:1-17</p>
+                    </div>
+                    <p>The moral law of God that defines righteousness and sin. We uphold all Ten Commandments as the eternal standard of God's will for humanity.</p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-white bg-opacity-10 p-8 rounded-lg backdrop-filter backdrop-blur-sm pillar-card fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-balance-scale text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-3">Judgements & Statutes</h3>
+                        <p class="mb-4">Leviticus 18,19,20,21</p>
+                    </div>
+                    <p>The righteous judgments and statutes that provide practical application of God's law in daily life, governing our relationships and conduct.</p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-white bg-opacity-10 p-8 rounded-lg backdrop-filter backdrop-blur-sm pillar-card fade-in" style="animation-delay: 0.4s;">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-calendar-star text-5xl mb-4"></i>
+                        <h3 class="text-2xl font-semibold mb-3">Feasts</h3>
+                        <p class="mb-4">Leviticus 23:1-44</p>
+                    </div>
+                    <p>God's appointed times that reveal His plan of salvation and provide seasons of spiritual renewal and fellowship with the Creator.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feasts Section -->
+    <section id="feasts" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Church Holy Days</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Sabbath -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md fade-in">
+                    <div class="text-blue-700 mb-4 text-center">
+                        <i class="fas fa-star-of-david text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center text-gray-800">Sabbath</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded">Weekly Observance</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">The seventh day of the week, a holy day of rest and worship commanded by God.</p>
+                    <div class="text-sm text-gray-500">
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Genesis 2:1-3</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Exodus 20:8-11</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Exodus 35:2,3</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Matthew 28:1</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Acts 13:42-44</p>
+                        <p><i class="fas fa-book-bible mr-2"></i> Acts 18:4</p>
+                    </div>
+                </div>
+
+                <!-- Passover -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-blue-700 mb-4 text-center">
+                        <i class="fas fa-b bread-slice text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center text-gray-800">Passover & Unleavened Bread</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded">14th-21st Nisan</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Commemorating Christ's sacrifice and our deliverance from sin, followed by the Feast of Unleavened Bread representing holy living.</p>
+                    <div class="text-sm text-gray-500">
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Exodus 34:18</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Leviticus 23:5-8</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Luke 22:7-20</p>
+                        <p><i class="fas fa-book-bible mr-2"></i> 1 Corinthians 5:7-8</p>
+                    </div>
+                </div>
+
+                <!-- Pentecost -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md fade-in" style="animation-delay: 0.4s;">
+                    <div class="text-blue-700 mb-4 text-center">
+                        <i class="fas fa-dove text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center text-gray-800">Pentecost</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded">6th Sivan</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Celebrating the giving of the Law at Sinai and the outpouring of the Holy Spirit in the New Testament church.</p>
+                    <div class="text-sm text-gray-500">
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Leviticus 23:15-21</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Exodus 19:1-20:21</p>
+                        <p><i class="fas fa-book-bible mr-2"></i> Acts 2:1-4</p>
+                    </div>
+                </div>
+
+                <!-- Tabernacles -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md fade-in" style="animation-delay: 0.6s;">
+                    <div class="text-blue-700 mb-4 text-center">
+                        <i class="fas fa-campground text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center text-gray-800">Feast of Tabernacles</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded">15th-22nd Ethanim</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">A joyful celebration anticipating Christ's millennial reign and God dwelling with humanity.</p>
+                    <div class="text-sm text-gray-500">
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Leviticus 23:33-44</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Zechariah 14:16-19</p>
+                        <p><i class="fas fa-book-bible mr-2"></i> Revelation 21:3</p>
+                    </div>
+                </div>
+
+                <!-- Last Great Day -->
+                <div class="bg-gray-50 p-6 rounded-lg shadow-md fade-in" style="animation-delay: 0.8s;">
+                    <div class="text-blue-700 mb-4 text-center">
+                        <i class="fas fa-star-and-crescent text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-center text-gray-800">Last Great Day</h3>
+                    <div class="text-center mb-4">
+                        <span class="bg-blue-100 text-blue-800 text-sm font-semibold px-3 py-1 rounded">22th Ethanim</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Symbolizing the final judgment and God's plan to offer salvation to all who ever lived.</p>
+                    <div class="text-sm text-gray-500">
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> Leviticus 23:36,39</p>
+                        <p class="mb-1"><i class="fas fa-book-bible mr-2"></i> John 7:37-39</p>
+                        <p><i class="fas fa-book-bible mr-2"></i> Revelation 20:11-15</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Church Resources</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <!-- Resource 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition fade-in">
+                    <div class="text-blue-700 mb-4">
+                        <i class="fas fa-book-bible text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">The Home Bible Instructor</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive Bible study guides for personal and group study.</p>
+                    <a href="#" class="text-blue-600 font-semibold hover:underline inline-block">View Resource <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Resource 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition fade-in" style="animation-delay: 0.2s;">
+                    <div class="text-blue-700 mb-4">
+                        <i class="fas fa-landmark text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">History Of The True Religion</h3>
+                    <p class="text-gray-600 mb-4">Tracing the faithful remnant through history from apostolic times to today.</p>
+                    <a href="#" class="text-blue-600 font-semibold hover:underline inline-block">View Resource <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Resource 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition fade-in" style="animation-delay: 0.4s;">
+                    <div class="text-blue-700 mb-4">
+                        <i class="fas fa-lion text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Daniel And The Revelation</h3>
+                    <p class="text-gray-600 mb-4">In-depth study of biblical prophecy and end-time events.</p>
+                    <a href="#" class="text-blue-600 font-semibold hover:underline inline-block">View Resource <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Resource 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition fade-in" style="animation-delay: 0.6s;">
+                    <div class="text-blue-700 mb-4">
+                        <i class="fas fa-scroll text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">Gospel Tracts From Jerusalem</h3>
+                    <p class="text-gray-600 mb-4">Evangelistic materials from our brethren in Jerusalem.</p>
+                    <a href="https://jsd-cog.org/judah" target="_blank" class="text-blue-600 font-semibold hover:underline inline-block">Visit Site <i class="fas fa-external-link-alt ml-1"></i></a>
+                </div>
+
+                <!-- Resource 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition fade-in" style="animation-delay: 0.8s;">
+                    <div class="text-blue-700 mb-4">
+                        <i class="fas fa-tablets text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">The Ten Commandments</h3>
+                    <p class="text-gray-600 mb-4">Detailed study of God's eternal moral law.</p>
+                    <a href="#" class="text-blue-600 font-semibold hover:underline inline-block">View Resource <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+
+                <!-- Resource 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-md hover:shadow-lg transition fade-in" style="animation-delay: 1.0s;">
+                    <div class="text-blue-700 mb-4">
+                        <i class="fas fa-list-ol text-4xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3 text-gray-800">40 Points of Doctrine</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive statement of our fundamental beliefs.</p>
+                    <a href="#" class="text-blue-600 font-semibold hover:underline inline-block">View Resource <i class="fas fa-arrow-right ml-1"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Contact Us</h2>
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8 fade-in">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Church Leaders</h3>
+
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h4 class="font-semibold text-lg mb-2 text-blue-800">Simon Kirugumi Gatimu</h4>
+                            <div class="flex items-start text-gray-700">
+                                <i class="fas fa-phone-alt mt-1 mr-3 text-blue-700"></i>
+                                <span>+254 724 210 555</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-blue-50 p-6 rounded-lg">
+                            <h4 class="font-semibold text-lg mb-2 text-blue-800">Johnson Kenywa Wachira</h4>
+                            <div class="flex items-start text-gray-700">
+                                <i class="fas fa-phone-alt mt-1 mr-3 text-blue-700"></i>
+                                <span>+254 722 867 734</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-100 p-6 rounded-lg">
+                            <h4 class="font-semibold text-lg mb-2 text-gray-800">Email Address</h4>
+                            <div class="flex items-start text-gray-700">
+                                <i class="fas fa-envelope mt-1 mr-3 text-blue-700"></i>
+                                <span>Sabbathtarianchurchofelohim@gmail.com</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-100 p-6 rounded-lg">
+                            <h4 class="font-semibold text-lg mb-2 text-gray-800">Headquarters</h4>
+                            <div class="flex items-start text-gray-700">
+                                <i class="fas fa-map-marker-alt mt-1 mr-3 text-blue-700"></i>
+                                <span>Ndaragwa, Nyandarua County, Kenya</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/2 fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Send Us a Message</h3>
+                    <form class="space-y-4">
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-1">Name</label>
+                            <input type="text" id="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-1">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-gray-700 mb-1">Subject</label>
+                            <input type="text" id="subject" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-1">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+
+                        <button type="submit" class="bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-800 transition w-full">
+            Send Message <i class="fas fa-paper-plane ml-2"></i>
+        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <div class="h-96 w-full fade-in">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.377410363044!2d36.69735681475398!3d-0.2831386354361005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182b0f0b8a5a5a5b%3A0x5e5e5e5e5e5e5e5e!2sNdaragwa%2C%20Kenya!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus"
+            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <!-- Newsletter Section -->
+    <section class="py-16 bg-blue-900 text-white">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold mb-6">Stay Connected</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Subscribe to our newsletter for weekly updates, event announcements, and spiritual encouragement.</p>
+            <form class="max-w-md mx-auto flex fade-in">
+                <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 rounded-l-lg focus:outline-none text-gray-800">
+                <button type="submit" class="bg-blue-700 px-6 py-3 rounded-r-lg font-semibold hover:bg-blue-800 transition">
+                Subscribe <i class="fas fa-paper-plane ml-2"></i>
+            </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-star-of-david text-2xl text-blue-400"></i>
+                        <span class="font-bold text-xl">Sabbathtarian Church of Elohim</span>
+                    </div>
+                    <p class="text-gray-400">Keeping the Commandments of God and the Faith of Jesus</p>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-facebook-f text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition"><i class="fab fa-youtube text-xl"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#home" class="hover:text-white transition">Home</a></li>
+                        <li><a href="#about" class="hover:text-white transition">About</a></li>
+                        <li><a href="#beliefs" class="hover:text-white transition">Beliefs</a></li>
+                        <li><a href="#pillars" class="hover:text-white transition">Pillars</a></li>
+                        <li><a href="#feasts" class="hover:text-white transition">Holy Days</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">Bible Studies</a></li>
+                        <li><a href="#" class="hover:text-white transition">Sermons</a></li>
+                        <li><a href="#" class="hover:text-white transition">Articles</a></li>
+                        <li><a href="#" class="hover:text-white transition">Online Giving</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-blue-400"></i>
+                            <span>Ndaragwa, Nyandarua County, Kenya</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-blue-400"></i>
+                            <span>Sabbathtarianchurchofelohim@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">© 2025 Sabbathtarian Church of Elohim. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-blue-700 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition opacity-0 invisible hover:bg-blue-800">
+    <i class="fas fa-arrow-up"></i>
+</button>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Back to Top Button
+        const backToTopButton = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+
+                // Close mobile menu if open
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Animate elements when they come into view
+        const animateOnScroll = () => {
+            const elements = document.querySelectorAll('.fade-in');
+
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+
+                if (elementPosition < screenPosition) {
+                    element.style.opacity = '1';
+                }
+            });
+        };
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Sabbath Countdown Timer
+        function updateCountdown() {
+            const now = new Date();
+            const today = now.getDay(); // 0 = Sunday, 1 = Monday, ..., 6 = Saturday
+            const currentHour = now.getHours();
+            const currentMinute = now.getMinutes();
+            const currentSecond = now.getSeconds();
+
+            // Calculate days until next Friday (if today is Friday, check if sunset has passed)
+            let daysUntilFriday;
+            if (today < 5) {
+                daysUntilFriday = 5 - today;
+            } else if (today > 5) {
+                daysUntilFriday = 5 + (7 - today);
+            } else { // today is Friday
+                // For Kenya, approximate sunset time (6:30 PM)
+                if (currentHour < 18 || (currentHour === 18 && currentMinute < 30)) {
+                    daysUntilFriday = 0; // Sabbath starts today
+                } else {
+                    daysUntilFriday = 7; // Next Friday is 7 days away
+                }
+            }
+
+            // Calculate time until Friday sunset (6:30 PM Kenya time)
+            let targetHour = 18; // 6 PM
+            let targetMinute = 30; // 30 minutes
+
+            let hours, minutes, seconds;
+
+            if (daysUntilFriday === 0) {
+                // Today is Friday before sunset
+                if (currentHour < targetHour || (currentHour === targetHour && currentMinute < targetMinute)) {
+                    hours = targetHour - currentHour - 1;
+                    minutes = 60 - currentMinute - 1;
+                    seconds = 60 - currentSecond;
+
+                    if (minutes < 0) {
+                        minutes += 60;
+                        hours--;
+                    }
+
+                    if (seconds < 0) {
+                        seconds += 60;
+                        minutes--;
+                    }
+                } else {
+                    // Shouldn't happen because we checked above
+                    daysUntilFriday = 7;
+                    hours = 24 - currentHour + targetHour - 1;
+                    minutes = 60 - currentMinute - 1;
+                    seconds = 60 - currentSecond;
+                }
+            } else {
+                // Not Friday yet
+                hours = 24 - currentHour + (daysUntilFriday - 1) * 24 + targetHour - 1;
+                minutes = 60 - currentMinute - 1;
+                seconds = 60 - currentSecond;
+            }
+
+            // Update the display
+            document.getElementById('days').textContent = daysUntilFriday.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+
+            // Update Sabbath times text
+            const options = {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            const nextFriday = new Date(now);
+            nextFriday.setDate(now.getDate() + daysUntilFriday);
+            nextFriday.setHours(18, 30, 0, 0); // Set to 6:30 PM
+
+            const nextSaturday = new Date(nextFriday);
+            nextSaturday.setDate(nextFriday.getDate() + 1);
+
+            document.getElementById('sabbath-times').innerHTML = `
+            Next Sabbath begins: <strong>${nextFriday.toLocaleDateString('en-US', options)}</strong><br>
+            Next Sabbath ends: <strong>${nextSaturday.toLocaleDateString('en-US', options)}</strong>
+        `;
+        }
+
+        // Update countdown immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+
+</html>
